@@ -1,7 +1,7 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { ArrowLeft, HeartHandshake, Home, Info, MessageCircle, Pill, Settings2 } from "lucide-react";
 import type { ReactNode } from "react";
-import avatar from "@/assets/umhlobo-avatar.webp.asset.json";
+import clinicLogo from "@/assets/philani-clinic-logo.png.asset.json";
 import { useAppState } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 
@@ -29,9 +29,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
             <Link to="/home" className="flex min-w-0 items-center gap-2 rounded-full pr-2">
               <img
-                src={avatar.url}
-                alt=""
-                className="size-10 shrink-0 rounded-full border-2 border-sky bg-sky-soft object-cover"
+                src={clinicLogo.url}
+                alt="Philani Clinic logo"
+                className="size-10 shrink-0 rounded-xl border border-border bg-background object-cover"
               />
               <span className="min-w-0 leading-tight">
                 <span className="block truncate text-lg font-extrabold text-foreground">{t("appName")}</span>
