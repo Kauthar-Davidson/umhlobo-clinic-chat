@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Lock, UserCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { DemoBadge, Panel } from "@/components/umhlobo/bits";
+import { Panel } from "@/components/umhlobo/bits";
 import { demoLogins } from "@/lib/demo-patients";
 import { verifyPatient } from "@/lib/patients.functions";
 import { useAppState } from "@/lib/preferences";
@@ -92,10 +92,7 @@ export function VerifyCard() {
       </Panel>
 
       <section className="rounded-3xl border-2 border-dashed border-demo-foreground/30 bg-demo p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-extrabold text-demo-foreground">{t("medDemoTitle")}</h2>
-          <DemoBadge />
-        </div>
+        <h2 className="text-lg font-extrabold text-demo-foreground">{t("medDemoTitle")}</h2>
         <p className="mt-1 text-base text-foreground">{t("medDemoBody")}</p>
         <ul className="mt-3 space-y-2">
           {demoLogins.map((d) => (

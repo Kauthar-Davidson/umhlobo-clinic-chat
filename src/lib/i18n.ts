@@ -30,8 +30,6 @@ const en = {
   emergencyTitle: "This app is not an emergency service",
   emergencyBody:
     "If you or someone with you needs urgent medical help, go to the nearest clinic or hospital now, or call an ambulance on 10177 (or 112 from a cellphone).",
-  demoBadge: "Demonstration",
-  placeholderBadge: "Placeholder",
   // Chat
   chatTitle: "Chat with Umhlobo",
   chatLanguageQuestion: "Which language would you prefer?",
@@ -201,8 +199,6 @@ const xh: Record<TranslationKey, string> = {
   emergencyTitle: "Le app ayiyonkonzo yongxamiseko",
   emergencyBody:
     "Ukuba wena okanye umntu okunye naye ufuna uncedo lwempilo olungxamisekileyo, yiya kwikliniki okanye esibhedlele esikufutshane ngoku, okanye utsalele i-ambulensi ku-10177 (okanye 112 ngeselula).",
-  demoBadge: "Umzekelo",
-  placeholderBadge: "Okwethutyana",
   chatTitle: "Ncokola noMhlobo",
   chatLanguageQuestion: "Ungathanda ukusebenzisa luphi ulwimi?",
   chatLanguageHint: "Ungalutshintsha nanini na kuseto.",

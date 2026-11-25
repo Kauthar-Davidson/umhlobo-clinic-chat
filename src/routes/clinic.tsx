@@ -18,7 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { DemoBadge, PageTitle, Panel } from "@/components/umhlobo/bits";
+import { PageTitle, Panel } from "@/components/umhlobo/bits";
 import { clinicContact, clinicFaq, clinicHours, clinicServices, whatToBring } from "@/lib/clinic-data";
 import { useAppState } from "@/lib/preferences";
 
@@ -68,13 +68,10 @@ function ClinicPage() {
       </Panel>
 
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold">
-            <Clock className="size-6 text-primary" aria-hidden />
-            {t("clinicHours")}
-          </h2>
-          <DemoBadge />
-        </div>
+        <h2 className="flex items-center gap-2 text-xl font-extrabold">
+          <Clock className="size-6 text-primary" aria-hidden />
+          {t("clinicHours")}
+        </h2>
         <dl className="mt-4 divide-y divide-border">
           {clinicHours.map((h) => (
             <div key={h.day.en} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3 text-lg">
@@ -87,10 +84,7 @@ function ClinicPage() {
       </Panel>
 
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-extrabold">{t("clinicContact")}</h2>
-          <DemoBadge kind="placeholder" />
-        </div>
+        <h2 className="text-xl font-extrabold">{t("clinicContact")}</h2>
         <ul className="mt-4 space-y-3 text-lg">
           <ContactRow icon={Phone} label={t("clinicPhone")} value={clinicContact.phone} />
           <ContactRow icon={MessageSquare} label={t("clinicWhatsapp")} value={t("helpWhatsappOff")} />

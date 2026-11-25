@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, CircleCheck, HeartHandshake, MessageSquare, Phone, Send, ShieldCheck, UserRound } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { DemoBadge, EmergencyNotice, PageTitle, Panel } from "@/components/umhlobo/bits";
+import { EmergencyNotice, PageTitle, Panel } from "@/components/umhlobo/bits";
 import { clinicContact } from "@/lib/clinic-data";
 import type { TranslationKey } from "@/lib/i18n";
 import { useAppState } from "@/lib/preferences";
@@ -54,10 +54,7 @@ function HelpPage() {
       </div>
 
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-extrabold">{t("helpRequest")}</h2>
-          <DemoBadge />
-        </div>
+        <h2 className="text-xl font-extrabold">{t("helpRequest")}</h2>
         <p className="mt-1 text-lg text-muted-foreground">{t("helpRequestDesc")}</p>
 
         {reference ? (
@@ -157,13 +154,10 @@ function HelpPage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Panel>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold">
-              <MessageSquare className="size-6 text-success" aria-hidden />
-              {t("helpWhatsapp")}
-            </h2>
-            <DemoBadge kind="placeholder" />
-          </div>
+          <h2 className="flex items-center gap-2 text-lg font-extrabold">
+            <MessageSquare className="size-6 text-success" aria-hidden />
+            {t("helpWhatsapp")}
+          </h2>
           <p className="mt-2 text-base text-muted-foreground">{t("helpWhatsappOff")}</p>
           <button
             type="button"
@@ -181,7 +175,7 @@ function HelpPage() {
           <p className="mt-2 text-base text-muted-foreground">{t("helpVisitDesc")}</p>
           <p className="mt-3 flex items-center gap-2 text-lg font-bold">
             <Phone className="size-5 text-primary" aria-hidden />
-            {clinicContact.phone} <DemoBadge kind="placeholder" />
+            {clinicContact.phone}
           </p>
         </Panel>
       </div>

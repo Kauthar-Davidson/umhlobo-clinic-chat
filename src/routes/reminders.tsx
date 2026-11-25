@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BellOff, BellRing, Check, History, MessageSquare, Smartphone, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CollectionCountdown } from "@/components/umhlobo/collection-countdown";
-import { DemoBadge, PageTitle, Panel } from "@/components/umhlobo/bits";
+import { PageTitle, Panel } from "@/components/umhlobo/bits";
 import { VerifyCard } from "@/components/umhlobo/verify-card";
 import { formatLongDate } from "@/lib/dates";
 import type { TranslationKey } from "@/lib/i18n";
@@ -137,13 +137,10 @@ function RemindersPage() {
           </section>
 
           <Panel>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-xl font-extrabold">
-                <History className="size-6 text-primary" aria-hidden />
-                {t("remHistory")}
-              </h2>
-              <DemoBadge />
-            </div>
+            <h2 className="flex items-center gap-2 text-xl font-extrabold">
+              <History className="size-6 text-primary" aria-hidden />
+              {t("remHistory")}
+            </h2>
             <ul className="mt-3 divide-y divide-border">
               {patient.reminderHistory.map((r) => (
                 <li key={r.date + r.channel} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3 text-lg">

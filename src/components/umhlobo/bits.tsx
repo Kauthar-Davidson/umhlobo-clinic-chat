@@ -3,20 +3,6 @@ import type { ReactNode } from "react";
 import { useAppState } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 
-export function DemoBadge({ kind = "demo", className }: { kind?: "demo" | "placeholder"; className?: string }) {
-  const { t } = useAppState();
-  return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center rounded-full border border-demo-foreground/30 bg-demo px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-demo-foreground",
-        className,
-      )}
-    >
-      {kind === "demo" ? t("demoBadge") : t("placeholderBadge")}
-    </span>
-  );
-}
-
 export function EmergencyNotice({ compact = false }: { compact?: boolean }) {
   const { t } = useAppState();
   return (

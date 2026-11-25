@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BellRing, ClipboardList, EyeOff, MapPin, Pill, ShieldCheck } from "lucide-react";
 import { CollectionCountdown } from "@/components/umhlobo/collection-countdown";
-import { DemoBadge, PageTitle, Panel } from "@/components/umhlobo/bits";
+import { PageTitle, Panel } from "@/components/umhlobo/bits";
 import { VerifyCard } from "@/components/umhlobo/verify-card";
 import { useAppState } from "@/lib/preferences";
 
@@ -33,12 +33,9 @@ function MedicationPage() {
         <VerifyCard />
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-2xl font-extrabold">
-              {t("medHello")} {patient.firstName}!
-            </p>
-            <DemoBadge />
-          </div>
+          <p className="text-2xl font-extrabold">
+            {t("medHello")} {patient.firstName}!
+          </p>
 
           <CollectionCountdown date={patient.nextCollectionDate} />
 
