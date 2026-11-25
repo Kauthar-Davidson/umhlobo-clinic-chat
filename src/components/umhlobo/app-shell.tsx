@@ -9,7 +9,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useAppState();
   const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || pathname === "/chat";
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="sr-only sm:hidden">{t("back")}</span>
               </button>
             )}
-            <Link to="/" className="flex min-w-0 items-center gap-2 rounded-full pr-2">
+            <Link to="/home" className="flex min-w-0 items-center gap-2 rounded-full pr-2">
               <img
                 src={avatar.url}
                 alt=""
@@ -60,9 +60,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 }
 
 const NAV_ITEMS = [
-  { to: "/", icon: Home, label: "navHome" },
   { to: "/chat", icon: MessageCircle, label: "navChat" },
   { to: "/medication", icon: Pill, label: "navMedication" },
+  { to: "/home", icon: Home, label: "navHome" },
   { to: "/clinic", icon: Info, label: "navClinic" },
   { to: "/help", icon: HeartHandshake, label: "navHelp" },
 ] as const;
@@ -79,7 +79,7 @@ function BottomNav() {
           <li key={to} className="flex">
             <Link
               to={to}
-              activeOptions={{ exact: to === "/" }}
+              activeOptions={{ exact: to === "/home" }}
               className="group flex flex-1 flex-col items-center justify-center gap-1 text-xs font-bold text-muted-foreground sm:text-sm"
               activeProps={{ className: "is-active text-primary", "aria-current": "page" }}
             >

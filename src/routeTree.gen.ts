@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ClinicRouteImport } from './routes/clinic'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as MedicationRouteImport } from './routes/medication'
 import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -36,6 +37,11 @@ const ClinicRoute = ClinicRouteImport.update({
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MedicationRoute = MedicationRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/clinic': typeof ClinicRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/clinic': typeof ClinicRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/clinic': typeof ClinicRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/clinic'
     | '/help'
+    | '/home'
     | '/medication'
     | '/reminders'
     | '/settings'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/clinic'
     | '/help'
+    | '/home'
     | '/medication'
     | '/reminders'
     | '/settings'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/clinic'
     | '/help'
+    | '/home'
     | '/medication'
     | '/reminders'
     | '/settings'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   ClinicRoute: typeof ClinicRoute
   HelpRoute: typeof HelpRoute
+  HomeRoute: typeof HomeRoute
   MedicationRoute: typeof MedicationRoute
   RemindersRoute: typeof RemindersRoute
   SettingsRoute: typeof SettingsRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/medication': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   ClinicRoute: ClinicRoute,
   HelpRoute: HelpRoute,
+  HomeRoute: HomeRoute,
   MedicationRoute: MedicationRoute,
   RemindersRoute: RemindersRoute,
   SettingsRoute: SettingsRoute,
