@@ -17,8 +17,10 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as MedicationRouteImport } from './routes/medication'
 import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StaffRouteImport } from './routes/staff'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiSpeechRouteImport } from './routes/api/speech'
+import { Route as ApiStaffChatRouteImport } from './routes/api/staff-chat'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 
 const IndexRoute = IndexRouteImport.update({
@@ -61,6 +63,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -69,6 +76,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const ApiSpeechRoute = ApiSpeechRouteImport.update({
   id: '/api/speech',
   path: '/api/speech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStaffChatRoute = ApiStaffChatRouteImport.update({
+  id: '/api/staff-chat',
+  path: '/api/staff-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
@@ -86,8 +98,10 @@ export interface FileRoutesByFullPath {
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
   '/api/chat': typeof ApiChatRoute
   '/api/speech': typeof ApiSpeechRoute
+  '/api/staff-chat': typeof ApiStaffChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
 }
 export interface FileRoutesByTo {
@@ -99,8 +113,10 @@ export interface FileRoutesByTo {
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
   '/api/chat': typeof ApiChatRoute
   '/api/speech': typeof ApiSpeechRoute
+  '/api/staff-chat': typeof ApiStaffChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
 }
 export interface FileRoutesById {
@@ -113,8 +129,10 @@ export interface FileRoutesById {
   '/medication': typeof MedicationRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/staff': typeof StaffRoute
   '/api/chat': typeof ApiChatRoute
   '/api/speech': typeof ApiSpeechRoute
+  '/api/staff-chat': typeof ApiStaffChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
 }
 export interface FileRouteTypes {
@@ -128,8 +146,10 @@ export interface FileRouteTypes {
     | '/medication'
     | '/reminders'
     | '/settings'
+    | '/staff'
     | '/api/chat'
     | '/api/speech'
+    | '/api/staff-chat'
     | '/api/transcribe'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -141,8 +161,10 @@ export interface FileRouteTypes {
     | '/medication'
     | '/reminders'
     | '/settings'
+    | '/staff'
     | '/api/chat'
     | '/api/speech'
+    | '/api/staff-chat'
     | '/api/transcribe'
   id:
     | '__root__'
@@ -154,8 +176,10 @@ export interface FileRouteTypes {
     | '/medication'
     | '/reminders'
     | '/settings'
+    | '/staff'
     | '/api/chat'
     | '/api/speech'
+    | '/api/staff-chat'
     | '/api/transcribe'
   fileRoutesById: FileRoutesById
 }
@@ -168,8 +192,10 @@ export interface RootRouteChildren {
   MedicationRoute: typeof MedicationRoute
   RemindersRoute: typeof RemindersRoute
   SettingsRoute: typeof SettingsRoute
+  StaffRoute: typeof StaffRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSpeechRoute: typeof ApiSpeechRoute
+  ApiStaffChatRoute: typeof ApiStaffChatRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
 }
 
@@ -231,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -243,6 +276,13 @@ declare module '@tanstack/react-router' {
       path: '/api/speech'
       fullPath: '/api/speech'
       preLoaderRoute: typeof ApiSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/staff-chat': {
+      id: '/api/staff-chat'
+      path: '/api/staff-chat'
+      fullPath: '/api/staff-chat'
+      preLoaderRoute: typeof ApiStaffChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/transcribe': {
@@ -264,8 +304,10 @@ const rootRouteChildren: RootRouteChildren = {
   MedicationRoute: MedicationRoute,
   RemindersRoute: RemindersRoute,
   SettingsRoute: SettingsRoute,
+  StaffRoute: StaffRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSpeechRoute: ApiSpeechRoute,
+  ApiStaffChatRoute: ApiStaffChatRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
 }
 export const routeTree = rootRouteImport

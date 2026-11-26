@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { findDemoPatient } from "./patients.server";
+import { findDemoPatient, listStaffDemoPatients } from "./patients.server";
 
 const verifySchema = z.object({
   folderNumber: z.string().trim().min(1).max(30),
@@ -14,3 +14,7 @@ export const verifyPatient = createServerFn({ method: "POST" })
     if (!patient) return { ok: false as const };
     return { ok: true as const, patient };
   });
+
+export const getStaffDemoPatients = createServerFn({ method: "GET" }).handler(async () =>
+  listStaffDemoPatients(),
+);

@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BellRing, CalendarCheck, ChevronRight, HeartHandshake, Hospital, Languages, MessageCircle } from "lucide-react";
+import {
+  BellRing,
+  CalendarCheck,
+  ChevronRight,
+  HeartHandshake,
+  Hospital,
+  Languages,
+  MessageCircle,
+  UsersRound,
+} from "lucide-react";
 import character from "@/assets/umhlobo-character.webp.asset.json";
 import { EmergencyNotice } from "@/components/umhlobo/bits";
 import type { TranslationKey } from "@/lib/i18n";
@@ -37,8 +46,20 @@ const OPTIONS: {
   tone: "sky" | "mint";
 }[] = [
   { to: "/chat", title: "optChat", desc: "optChatDesc", icon: MessageCircle, tone: "sky" },
-  { to: "/medication", title: "optCollection", desc: "optCollectionDesc", icon: CalendarCheck, tone: "mint" },
-  { to: "/reminders", title: "optReminders", desc: "optRemindersDesc", icon: BellRing, tone: "sky" },
+  {
+    to: "/medication",
+    title: "optCollection",
+    desc: "optCollectionDesc",
+    icon: CalendarCheck,
+    tone: "mint",
+  },
+  {
+    to: "/reminders",
+    title: "optReminders",
+    desc: "optRemindersDesc",
+    icon: BellRing,
+    tone: "sky",
+  },
   { to: "/clinic", title: "optClinic", desc: "optClinicDesc", icon: Hospital, tone: "mint" },
   { to: "/help", title: "optHuman", desc: "optHumanDesc", icon: HeartHandshake, tone: "sky" },
   { to: "/settings", title: "optLanguage", desc: "optLanguageDesc", icon: Languages, tone: "mint" },
@@ -58,7 +79,9 @@ function Home() {
             <h1 className="mt-3 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
               {t("welcomeTitle")}
             </h1>
-            <p className="mt-3 text-xl font-semibold leading-relaxed text-foreground">“{t("welcomeIntro")}”</p>
+            <p className="mt-3 text-xl font-semibold leading-relaxed text-foreground">
+              “{t("welcomeIntro")}”
+            </p>
             <Link
               to="/chat"
               className="mt-5 inline-flex h-14 items-center gap-2 rounded-full bg-primary px-6 text-lg font-extrabold text-primary-foreground shadow-soft hover:bg-primary/90"
@@ -94,14 +117,32 @@ function Home() {
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-bold text-muted-foreground">{i + 1}</span>
-                <span className="block text-lg font-extrabold leading-snug text-foreground">{t(title)}</span>
-                <span className="mt-0.5 block text-base leading-snug text-muted-foreground">{t(desc)}</span>
+                <span className="block text-lg font-extrabold leading-snug text-foreground">
+                  {t(title)}
+                </span>
+                <span className="mt-0.5 block text-base leading-snug text-muted-foreground">
+                  {t(desc)}
+                </span>
               </span>
               <ChevronRight className="size-6 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
           </li>
         ))}
       </ul>
+
+      <section className="rounded-3xl border border-border bg-card p-4">
+        <p className="text-sm font-bold text-muted-foreground">For clinic staff</p>
+        <Link
+          to="/staff"
+          className="mt-2 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-sky-soft px-4 py-3 font-extrabold text-primary hover:bg-sky"
+        >
+          <span className="flex items-center gap-3">
+            <UsersRound className="size-6" aria-hidden />
+            Staff assistant (demo only)
+          </span>
+          <ChevronRight className="size-5 shrink-0" aria-hidden />
+        </Link>
+      </section>
 
       <footer className="pb-4 pt-2 text-center">
         <p className="text-lg font-bold text-foreground">Umhlobo – {t("tagline")}</p>

@@ -24,3 +24,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Staff assistant prototype
+
+The `/staff` page is a public demonstration only. Its sign-in is simulated in
+the browser, and all patient timelines are fictional. It is not connected to
+staff identity systems, clinic records, or reminder delivery. Do not enter real
+credentials or patient information. A production staff assistant requires
+server-side clinic authentication and an authorized patient-record integration.
