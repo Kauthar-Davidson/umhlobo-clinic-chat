@@ -80,7 +80,6 @@ function ClinicPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-base text-muted-foreground">{t("clinicHoursNote")}</p>
       </Panel>
 
       <Panel>
