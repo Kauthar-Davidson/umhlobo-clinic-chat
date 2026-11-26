@@ -43,7 +43,7 @@ export const Route = createFileRoute("/api/chat")({
           stream = await streamResponse(
             {
               model: "openai/gpt-6-astra",
-              instructions: buildUmhloboInstructions(language),
+              instructions: buildUmhloboInstructions(language, { messages }),
               input,
               reasoning: { effort: "low" },
             },
