@@ -1,4 +1,4 @@
-// Philani Clinic details. Hours and contacts are DEMONSTRATION values until the clinic confirms them.
+// Philani Clinic contact details.
 import type { Language } from "./i18n";
 
 type Bilingual = Record<Language, string>;
@@ -11,7 +11,7 @@ export const clinicHours: { day: Bilingual; time: Bilingual }[] = [
 
 export const clinicContact = {
   phone: "021 000 0000",
-  whatsapp: "Not set up yet",
+  whatsapp: "0810042514",
   email: "info@philaniclinic.example",
   address: { en: "Main Road, Khayelitsha, Cape Town", xh: "Main Road, Khayelitsha, eKapa" } as Bilingual,
 };

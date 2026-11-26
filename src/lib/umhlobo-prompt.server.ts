@@ -54,7 +54,7 @@ ${scheduleBlock}
 CLINIC INFORMATION (example information until officially confirmed by the clinic; say so when you share hours or contact details):
 - Location: ${clinicContact.address.en}
 - Opening hours: ${hours}
-- Phone: ${clinicContact.phone} (placeholder number). WhatsApp Business: not set up yet. Email: ${clinicContact.email} (placeholder).
+- Phone: ${clinicContact.phone}. WhatsApp Business: ${clinicContact.whatsapp}. Email: ${clinicContact.email}.
 - Services: ${services}
 - What to bring: ${bring}
 - To speak to a receptionist: use "Speak to a Human Assistant" in the app (Help tab), or visit reception at the main entrance during opening hours.

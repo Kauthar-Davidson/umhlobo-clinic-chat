@@ -1,5 +1,5 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, HeartHandshake, Home, Info, MessageCircle, Pill, Settings2 } from "lucide-react";
+import { ArrowLeft, HeartHandshake, Home, Info, MessageCircle, Pill, Settings2, UsersRound } from "lucide-react";
 import type { ReactNode } from "react";
 import clinicLogo from "@/assets/philani-clinic-logo.png.asset.json";
 import { useAppState } from "@/lib/preferences";
@@ -41,14 +41,26 @@ export function AppShell({ children }: { children: ReactNode }) {
               </span>
             </Link>
           </div>
-          <Link
-            to="/settings"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-border px-3 text-sm font-bold text-foreground hover:bg-accent"
-            activeProps={{ className: "bg-accent" }}
-          >
-            <Settings2 className="size-5" aria-hidden />
-            <span>{t("settings")}</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            {pathname === "/chat" && (
+              <Link
+                to="/staff"
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-sky-soft px-3 text-sm font-bold text-primary hover:bg-sky"
+              >
+                <UsersRound className="size-5" aria-hidden />
+                <span className="hidden sm:inline">{t("optStaff")}</span>
+                <span className="sm:hidden">Staff</span>
+              </Link>
+            )}
+            <Link
+              to="/settings"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-border px-3 text-sm font-bold text-foreground hover:bg-accent"
+              activeProps={{ className: "bg-accent" }}
+            >
+              <Settings2 className="size-5" aria-hidden />
+              <span>{t("settings")}</span>
+            </Link>
+          </div>
         </div>
       </header>
 

@@ -87,7 +87,7 @@ function ClinicPage() {
         <h2 className="text-xl font-extrabold">{t("clinicContact")}</h2>
         <ul className="mt-4 space-y-3 text-lg">
           <ContactRow icon={Phone} label={t("clinicPhone")} value={clinicContact.phone} />
-          <ContactRow icon={MessageSquare} label={t("clinicWhatsapp")} value={t("helpWhatsappOff")} />
+          <ContactRow icon={MessageSquare} label={t("clinicWhatsapp")} value={clinicContact.whatsapp} />
           <ContactRow icon={Mail} label={t("clinicEmail")} value={clinicContact.email} />
           <ContactRow icon={MapPin} label={t("clinicAddress")} value={clinicContact.address[language]} />
         </ul>

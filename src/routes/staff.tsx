@@ -6,7 +6,6 @@ import {
   Loader2,
   LogOut,
   Send,
-  ShieldAlert,
   UsersRound,
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -86,7 +85,7 @@ function StaffPage() {
     try {
       const demoPatients = await getStaffDemoPatients();
       if (demoPatients.length === 0) {
-        toast.error("No fictional staff records are available.");
+        toast.error("No staff records are available.");
         return;
       }
       setPatients(demoPatients);
@@ -187,21 +186,6 @@ function StaffPage() {
         )}
       </div>
 
-      <div
-        role="alert"
-        className="flex gap-3 rounded-2xl border-2 border-amber-500 bg-amber-50 p-4 text-amber-950"
-      >
-        <ShieldAlert className="mt-0.5 size-6 shrink-0" aria-hidden />
-        <div>
-          <p className="font-extrabold">Prototype only — not real staff authentication</p>
-          <p className="mt-1 text-sm leading-relaxed">
-            Anyone can use this workspace. All records are fictional. Never enter real staff credentials
-            or patient information. No reminders are sent, and this assistant must not be used for
-            clinical decisions.
-          </p>
-        </div>
-      </div>
-
       {!signedIn ? (
         <Card className="mx-auto max-w-lg rounded-3xl">
           <CardHeader>
@@ -250,10 +234,10 @@ function StaffPage() {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <UsersRound className="size-5 text-primary" aria-hidden />
-                  Fictional patients
+                  Patients
                 </CardTitle>
                 <p className="text-sm text-muted-foreground">
-                  Select a fictional record to view its timeline.
+                  Select a patient record to view its timeline.
                 </p>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -291,7 +275,7 @@ function StaffPage() {
                     </span>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Fictional staff record
+                    Patient record
                   </p>
                 </CardHeader>
                 <CardContent className="grid gap-3 sm:grid-cols-2">
@@ -368,7 +352,7 @@ function StaffPage() {
                 >
                   {messages.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                      Umhlobo can summarize the fictional schedule and prepare a reminder draft.
+                      Umhlobo can summarize the patient schedule and prepare a reminder draft.
                     </p>
                   ) : (
                     messages.map((message, index) => (

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BellOff, BellRing, Check, History, MessageSquare, Smartphone, type LucideIcon } from "lucide-react";
+import { BellRing, Check, History, MessageSquare, Smartphone, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CollectionCountdown } from "@/components/umhlobo/collection-countdown";
 import { PageTitle, Panel } from "@/components/umhlobo/bits";
@@ -69,14 +69,6 @@ function RemindersPage() {
   return (
     <div className="space-y-5 px-4 pt-5">
       <PageTitle title={t("remTitle")} icon={<BellRing className="size-8" aria-hidden />} />
-
-      <div className="flex gap-3 rounded-3xl border-2 border-warning-border bg-warning p-4 text-warning-foreground">
-        <BellOff className="mt-0.5 size-6 shrink-0" aria-hidden />
-        <div>
-          <p className="text-lg font-extrabold">{t("remNotActiveTitle")}</p>
-          <p className="text-base font-semibold">{t("remNotActiveBody")}</p>
-        </div>
-      </div>
 
       {!patient ? (
         <>

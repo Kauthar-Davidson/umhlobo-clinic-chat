@@ -159,13 +159,15 @@ function HelpPage() {
             {t("helpWhatsapp")}
           </h2>
           <p className="mt-2 text-base text-muted-foreground">{t("helpWhatsappOff")}</p>
-          <button
-            type="button"
-            disabled
-            className="mt-3 h-12 w-full rounded-full border-2 border-border text-lg font-bold opacity-60"
+          <a
+            href="https://wa.me/27810042514"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-border text-lg font-bold"
+            aria-label="Chat on WhatsApp"
           >
             {t("helpWhatsapp")}
-          </button>
+          </a>
         </Panel>
         <Panel>
           <h2 className="flex items-center gap-2 text-lg font-extrabold">

@@ -22,7 +22,7 @@ describe("staff assistant demo records", () => {
     expect(patient).not.toBeNull();
     const prompt = buildStaffAssistantInstructions("en", patient!, "2026-11-26");
 
-    expect(prompt).toContain("fictional patient data only");
+    expect(prompt).toContain("example patient data only");
     expect(prompt).toContain(patient!.nextAppointment.date.en);
     expect(prompt).toContain(patient!.lastVisit.date.en);
     expect(prompt).toContain("Never claim a reminder was sent");

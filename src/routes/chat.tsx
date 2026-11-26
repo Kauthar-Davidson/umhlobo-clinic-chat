@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ChatStatus, UIMessage } from "ai";
-import { HeartHandshake, Loader2, Mic, RotateCcw, Settings2, Square, UsersRound, Volume2, VolumeX } from "lucide-react";
+import { HeartHandshake, Loader2, Mic, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import avatar from "@/assets/umhlobo-avatar.webp.asset.json";
@@ -207,20 +207,6 @@ function ChatPage() {
             {t("chatStartAgain")}
           </button>
         )}
-        <Link
-          to="/settings"
-          className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-border px-3 text-sm font-bold hover:bg-muted"
-        >
-          <Settings2 className="size-5" aria-hidden />
-          {t("settings")}
-        </Link>
-        <Link
-          to="/staff"
-          className="inline-flex h-11 items-center gap-1.5 rounded-full bg-sky-soft px-3 text-sm font-bold text-primary hover:bg-sky"
-        >
-          <UsersRound className="size-5" aria-hidden />
-          {t("optStaff")}
-        </Link>
         <Link
           to="/help"
           className="inline-flex h-11 items-center gap-1.5 rounded-full bg-secondary px-3 text-sm font-bold text-secondary-foreground hover:bg-mint"
