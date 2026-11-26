@@ -7,7 +7,6 @@ import {
   Hospital,
   Languages,
   MessageCircle,
-  UsersRound,
 } from "lucide-react";
 import character from "@/assets/umhlobo-character.webp.asset.json";
 import { EmergencyNotice } from "@/components/umhlobo/bits";
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/home")({
 });
 
 const OPTIONS: {
-  to: "/chat" | "/medication" | "/reminders" | "/clinic" | "/help" | "/settings" | "/staff";
+  to: "/chat" | "/medication" | "/reminders" | "/clinic" | "/help" | "/settings";
   title: TranslationKey;
   desc: TranslationKey;
   icon: typeof MessageCircle;
@@ -63,7 +62,6 @@ const OPTIONS: {
   { to: "/clinic", title: "optClinic", desc: "optClinicDesc", icon: Hospital, tone: "mint" },
   { to: "/help", title: "optHuman", desc: "optHumanDesc", icon: HeartHandshake, tone: "sky" },
   { to: "/settings", title: "optLanguage", desc: "optLanguageDesc", icon: Languages, tone: "mint" },
-  { to: "/staff", title: "optStaff", desc: "optStaffDesc", icon: UsersRound, tone: "sky" },
 ];
 
 function Home() {

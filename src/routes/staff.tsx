@@ -23,7 +23,7 @@ import type { StaffDemoPatient } from "@/lib/patients.server";
 export const Route = createFileRoute("/staff")({
   head: () => ({
     meta: [
-      { title: "Staff Assistant Demo | Philani Clinic" },
+      { title: "Staff Assistant | Philani Clinic" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -31,8 +31,8 @@ export const Route = createFileRoute("/staff")({
 });
 
 type StaffMessage = { role: "user" | "assistant"; text: string };
-const DEMO_STAFF_ID = "STAFF-DEMO";
-const DEMO_STAFF_PIN = "UMHLOBO-DEMO";
+const STAFF_ID = "STAFF-01";
+const STAFF_PIN = "UMHLOBO";
 
 async function streamStaffChat(
   body: { language: "en" | "xh"; folderNumber: string; messages: StaffMessage[] },
@@ -78,15 +78,15 @@ function StaffPage() {
 
   const signIn = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (staffId.trim().toUpperCase() !== DEMO_STAFF_ID || pin !== DEMO_STAFF_PIN) {
-      toast.error("Demo sign-in failed. Use the displayed demo credentials.");
+    if (staffId.trim().toUpperCase() !== STAFF_ID || pin !== STAFF_PIN) {
+      toast.error("Sign-in failed. Use the displayed staff credentials.");
       return;
     }
 
     try {
       const demoPatients = await getStaffDemoPatients();
       if (demoPatients.length === 0) {
-        toast.error("No fictional demo records are available.");
+        toast.error("No fictional staff records are available.");
         return;
       }
       setPatients(demoPatients);
@@ -94,8 +94,8 @@ function StaffPage() {
       setSignedIn(true);
       setPin("");
     } catch (error) {
-      console.error("Could not load staff demo records", error);
-      toast.error("The staff demo could not be loaded. Please try again.");
+      console.error("Could not load staff records", error);
+      toast.error("The staff assistant could not be loaded. Please try again.");
     }
   };
 
@@ -154,7 +154,7 @@ function StaffPage() {
       }
     } catch (error) {
       if (controller.signal.aborted) return;
-      console.error("Staff demo assistant request failed", error);
+      console.error("Staff assistant request failed", error);
       setMessages(nextMessages);
       toast.error("Umhlobo could not answer just now. Please try again.");
     } finally {
@@ -170,7 +170,7 @@ function StaffPage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-extrabold uppercase tracking-wide text-primary">
-            Staff workspace · demo
+            Staff workspace
           </p>
           <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">Umhlobo staff assistant</h1>
         </div>
@@ -195,7 +195,7 @@ function StaffPage() {
         <div>
           <p className="font-extrabold">Prototype only — not real staff authentication</p>
           <p className="mt-1 text-sm leading-relaxed">
-            Anyone can use this demo. All records are fictional. Never enter real staff credentials
+            Anyone can use this workspace. All records are fictional. Never enter real staff credentials
             or patient information. No reminders are sent, and this assistant must not be used for
             clinical decisions.
           </p>
@@ -205,27 +205,27 @@ function StaffPage() {
       {!signedIn ? (
         <Card className="mx-auto max-w-lg rounded-3xl">
           <CardHeader>
-            <CardTitle className="text-xl">Demo staff sign-in</CardTitle>
+            <CardTitle className="text-xl">Staff sign-in</CardTitle>
             <p className="text-sm text-muted-foreground">
               Simulated access only. This does not verify a clinic staff card.
             </p>
           </CardHeader>
           <CardContent>
             <form onSubmit={(event) => void signIn(event)} className="space-y-4">
-              <label className="block space-y-1.5 text-sm font-bold" htmlFor="staff-demo-id">
-                Demo staff ID
+              <label className="block space-y-1.5 text-sm font-bold" htmlFor="staff-id">
+                Staff ID
                 <Input
-                  id="staff-demo-id"
+                  id="staff-id"
                   value={staffId}
                   onChange={(event) => setStaffId(event.target.value)}
                   autoComplete="username"
                   required
                 />
               </label>
-              <label className="block space-y-1.5 text-sm font-bold" htmlFor="staff-demo-pin">
-                Demo PIN
+              <label className="block space-y-1.5 text-sm font-bold" htmlFor="staff-pin">
+                Staff PIN
                 <Input
-                  id="staff-demo-pin"
+                  id="staff-pin"
                   type="password"
                   value={pin}
                   onChange={(event) => setPin(event.target.value)}
@@ -234,11 +234,11 @@ function StaffPage() {
                 />
               </label>
               <p className="rounded-xl bg-muted p-3 text-sm">
-                Demo credentials: <strong>{DEMO_STAFF_ID}</strong> /{" "}
-                <strong>{DEMO_STAFF_PIN}</strong>
+                Staff credentials: <strong>{STAFF_ID}</strong> /{" "}
+                <strong>{STAFF_PIN}</strong>
               </p>
               <Button type="submit" className="h-12 w-full rounded-full text-base font-extrabold">
-                Open demo workspace
+                Open staff workspace
               </Button>
             </form>
           </CardContent>
@@ -253,7 +253,7 @@ function StaffPage() {
                   Fictional patients
                 </CardTitle>
                 <p className="text-sm text-muted-foreground">
-                  Select a demo record to view its timeline.
+                  Select a fictional record to view its timeline.
                 </p>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -291,7 +291,7 @@ function StaffPage() {
                     </span>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Fictional record for product demonstration
+                    Fictional staff record
                   </p>
                 </CardHeader>
                 <CardContent className="grid gap-3 sm:grid-cols-2">
@@ -325,7 +325,7 @@ function StaffPage() {
                       {selectedPatient.staffFollowUp[language]}
                     </p>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      Follow-up is a demo suggestion only; staff should check the actual chart and
+                      Follow-up is a suggestion only; staff should check the actual chart and
                       clinic workflow.
                     </p>
                   </div>
@@ -337,7 +337,7 @@ function StaffPage() {
           {selectedPatient && (
             <Card className="rounded-3xl">
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Ask Umhlobo about this demo record</CardTitle>
+                <CardTitle className="text-lg">Ask Umhlobo about this record</CardTitle>
                 <p className="text-sm text-muted-foreground">
                   Ask about the next appointment or last visit, or request a reminder draft. Nothing
                   is sent.
@@ -391,7 +391,7 @@ function StaffPage() {
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
                     placeholder="Ask a staff-support question…"
-                    aria-label="Ask Umhlobo about the selected demo record"
+                    aria-label="Ask Umhlobo about the selected staff record"
                     rows={2}
                     maxLength={2000}
                     disabled={busy}

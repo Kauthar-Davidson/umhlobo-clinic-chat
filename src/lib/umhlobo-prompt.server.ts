@@ -51,7 +51,7 @@ MEDICATION COLLECTION & NEXT APPOINTMENT (English and isiXhosa):
   4. A brief reminder that they can speak to clinic reception if they need to change the date.
 ${scheduleBlock}
 
-CLINIC INFORMATION (demonstration information until officially confirmed by the clinic; say so when you share hours or contact details):
+CLINIC INFORMATION (example information until officially confirmed by the clinic; say so when you share hours or contact details):
 - Location: ${clinicContact.address.en}
 - Opening hours: ${hours}
 - Phone: ${clinicContact.phone} (placeholder number). WhatsApp Business: not set up yet. Email: ${clinicContact.email} (placeholder).
