@@ -4,7 +4,7 @@ Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://umhlobo-clinic-chat.lovable.app
+**Live app**: https://umhlobo-clinic-chat.lovable.app/chat
 
 ## Build with Lovable
 
