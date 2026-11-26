@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ChatStatus, UIMessage } from "ai";
-import { HeartHandshake, Mic, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
+import { HeartHandshake, Loader2, Mic, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import avatar from "@/assets/umhlobo-avatar.webp.asset.json";
@@ -15,7 +15,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Suggestion } from "@/components/ai-elements/suggestion";
-import { speak, stopSpeaking, useVoiceNote } from "@/hooks/use-speech";
+import { useSpeechPlayer, useVoiceNote, type VoiceNoteError } from "@/hooks/use-speech";
 import { streamChat } from "@/lib/chat-stream";
 import type { Language, TranslationKey } from "@/lib/i18n";
 import { useAppState } from "@/lib/preferences";
@@ -58,6 +58,7 @@ function ChatPage() {
   const [input, setInput] = useState("");
   const abortRef = useRef<AbortController | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const player = useSpeechPlayer();
 
   const focusInput = useCallback(() => {
     requestAnimationFrame(() => textareaRef.current?.focus());
@@ -69,21 +70,21 @@ function ChatPage() {
 
   useEffect(() => () => {
     abortRef.current?.abort();
-    stopSpeaking();
   }, []);
 
   const readMessage = useCallback(
-    (text: string, lang: Language) => {
-      if (!speak(text, lang)) toast(t("chatNoTts"));
+    async (id: string, text: string, lang: Language) => {
+      const ok = await player.play(id, text, lang);
+      if (!ok) toast(t("chatNoTts"));
     },
-    [t],
+    [player, t],
   );
 
   const send = useCallback(
     async (raw: string) => {
       const text = raw.trim();
       if (!text || status === "submitted" || status === "streaming") return;
-      stopSpeaking();
+      player.stop();
       setFailed(false);
       setInput("");
       const userMessage = makeMessage("user", text);
@@ -120,7 +121,7 @@ function ChatPage() {
           if (result.text) show(result.text);
         } else {
           setStatus("ready");
-          if (readAloud && result.text) readMessage(result.text, language);
+          if (readAloud && result.text) void readMessage(assistant.id, result.text, language);
         }
       } catch (error) {
         if (controller.signal.aborted) {
@@ -135,23 +136,33 @@ function ChatPage() {
         focusInput();
       }
     },
-    [focusInput, language, messages, readAloud, readMessage, status],
+    [focusInput, language, messages, player, readAloud, readMessage, status],
   );
 
-  const voice = useVoiceNote(language, (spoken) => void send(spoken));
+  const handleVoiceError = useCallback(
+    (reason: VoiceNoteError) => {
+      if (reason === "denied") toast(t("chatMicDenied"));
+      else if (reason === "empty") toast(t("chatVoiceEmpty"));
+      else if (reason === "unsupported") toast(t("chatNoVoice"));
+      else toast(t("chatError"));
+    },
+    [t],
+  );
+
+  const voice = useVoiceNote(language, (spoken) => void send(spoken), handleVoiceError);
 
   const toggleMic = () => {
     if (voice.listening) {
       voice.stop();
       return;
     }
-    stopSpeaking();
-    if (!voice.start()) toast(t("chatNoVoice"));
+    player.stop();
+    void voice.start();
   };
 
   const startAgain = () => {
     abortRef.current?.abort();
-    stopSpeaking();
+    player.stop();
     setMessages([]);
     setStatus("ready");
     setFailed(false);
@@ -160,6 +171,7 @@ function ChatPage() {
   };
 
   const chooseLanguage = (lang: Language) => {
+    player.stop();
     setPreference("language", lang);
     setLanguageChosen(true);
   };
@@ -173,7 +185,10 @@ function ChatPage() {
         <button
           type="button"
           aria-pressed={readAloud}
-          onClick={() => setPreference("readAloud", !readAloud)}
+          onClick={() => {
+            if (readAloud) player.stop();
+            setPreference("readAloud", !readAloud);
+          }}
           className={cn(
             "inline-flex h-11 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-bold",
             readAloud ? "border-primary bg-sky-soft" : "border-border hover:bg-muted",
@@ -230,10 +245,32 @@ function ChatPage() {
               <Message from="assistant">
                 <div className="flex items-start gap-3">
                   <img src={avatar.url} alt="Umhlobo" className="size-11 shrink-0 rounded-full border-2 border-sky bg-sky-soft object-cover" />
-                  <MessageContent className="text-lg leading-relaxed">
-                    <p className="font-semibold">{t("welcomeIntro")}</p>
-                    <p className="text-base text-muted-foreground">{t("chatPrivacy")}</p>
-                  </MessageContent>
+                  <div className="min-w-0 flex-1">
+                    <MessageContent className="text-lg leading-relaxed">
+                      <p className="font-semibold">{t("welcomeIntro")}</p>
+                      <p className="text-base text-muted-foreground">{t("chatPrivacy")}</p>
+                    </MessageContent>
+                    <MessageActions className="mt-1">
+                      <MessageAction
+                        tooltip={player.playingId === "welcome" ? t("chatListenStop") : t("chatListen")}
+                        onClick={() => void readMessage("welcome", t("welcomeIntro"), language)}
+                        className="h-10 w-auto gap-1.5 rounded-full px-3 text-sm font-bold"
+                      >
+                        {player.loadingId === "welcome" ? (
+                          <Loader2 className="size-5 animate-spin" aria-hidden />
+                        ) : player.playingId === "welcome" ? (
+                          <Square className="size-4" aria-hidden />
+                        ) : (
+                          <Volume2 className="size-5" aria-hidden />
+                        )}
+                        {player.loadingId === "welcome"
+                          ? t("chatListenLoading")
+                          : player.playingId === "welcome"
+                            ? t("chatListenStop")
+                            : t("chatListen")}
+                      </MessageAction>
+                    </MessageActions>
+                  </div>
                 </div>
               </Message>
 
@@ -261,12 +298,22 @@ function ChatPage() {
                         {textOf(message) && !(status === "streaming" && message.id === messages.at(-1)?.id) && (
                           <MessageActions className="mt-1">
                             <MessageAction
-                              tooltip={t("chatListen")}
-                              onClick={() => readMessage(textOf(message), language)}
+                              tooltip={player.playingId === message.id ? t("chatListenStop") : t("chatListen")}
+                              onClick={() => void readMessage(message.id, textOf(message), language)}
                               className="h-10 w-auto gap-1.5 rounded-full px-3 text-sm font-bold"
                             >
-                              <Volume2 className="size-5" aria-hidden />
-                              {t("chatListen")}
+                              {player.loadingId === message.id ? (
+                                <Loader2 className="size-5 animate-spin" aria-hidden />
+                              ) : player.playingId === message.id ? (
+                                <Square className="size-4" aria-hidden />
+                              ) : (
+                                <Volume2 className="size-5" aria-hidden />
+                              )}
+                              {player.loadingId === message.id
+                                ? t("chatListenLoading")
+                                : player.playingId === message.id
+                                  ? t("chatListenStop")
+                                  : t("chatListen")}
                             </MessageAction>
                           </MessageActions>
                         )}
@@ -314,10 +361,16 @@ function ChatPage() {
           </Conversation>
 
           <div className="border-t border-border bg-background px-3 pb-2 pt-3">
-            {voice.listening && (
-              <p className="mb-2 flex items-center gap-2 text-base font-bold text-destructive" role="status">
-                <span className="size-3 animate-pulse rounded-full bg-destructive" aria-hidden />
-                {t("chatListening")}
+            {(voice.listening || voice.transcribing) && (
+              <p
+                className={cn(
+                  "mb-2 flex items-center gap-2 text-base font-bold",
+                  voice.listening ? "text-destructive" : "text-primary",
+                )}
+                role="status"
+              >
+                <span className={cn("size-3 animate-pulse rounded-full", voice.listening ? "bg-destructive" : "bg-primary")} aria-hidden />
+                {voice.listening ? t("chatListening") : t("chatTranscribing")}
               </p>
             )}
             <PromptInput
@@ -338,10 +391,17 @@ function ChatPage() {
                   aria-label={voice.listening ? t("chatMicStop") : t("chatMicStart")}
                   variant={voice.listening ? "destructive" : "secondary"}
                   size="sm"
+                  disabled={voice.transcribing || busy}
                   className="h-11 gap-2 rounded-full px-4 text-base font-bold"
                 >
-                  {voice.listening ? <Square className="size-5" aria-hidden /> : <Mic className="size-6" aria-hidden />}
-                  {voice.listening ? t("chatMicStop") : t("chatMicStart")}
+                  {voice.transcribing ? (
+                    <Loader2 className="size-5 animate-spin" aria-hidden />
+                  ) : voice.listening ? (
+                    <Square className="size-5" aria-hidden />
+                  ) : (
+                    <Mic className="size-6" aria-hidden />
+                  )}
+                  {voice.transcribing ? t("chatTranscribing") : voice.listening ? t("chatMicStop") : t("chatMicStart")}
                 </PromptInputButton>
                 <PromptInputSubmit
                   status={status}

@@ -1,97 +1,236 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Language } from "@/lib/i18n";
 
-// Minimal typing for the browser Web Speech API (not in TypeScript's DOM lib).
-type RecognitionResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
-type Recognition = {
-  lang: string;
-  interimResults: boolean;
-  continuous: boolean;
-  onresult: ((e: RecognitionResultEvent) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
-type RecognitionCtor = new () => Recognition;
+export type VoiceNoteError = "unsupported" | "denied" | "empty" | "failed";
 
-function getRecognitionCtor(): RecognitionCtor | null {
-  if (typeof window === "undefined") return null;
-  const w = window as unknown as Record<string, RecognitionCtor | undefined>;
-  return w["SpeechRecognition"] ?? w["webkitSpeechRecognition"] ?? null;
+function pickRecorderMime(): string | undefined {
+  if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return undefined;
+  const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+  return candidates.find((type) => MediaRecorder.isTypeSupported(type));
 }
 
-const SPEECH_LANG: Record<Language, string> = { en: "en-ZA", xh: "xh-ZA" };
-
-/** Voice-note input: records one spoken phrase and returns its text. */
-export function useVoiceNote(language: Language, onText: (text: string) => void) {
-  const [listening, setListening] = useState(false);
-  const recRef = useRef<Recognition | null>(null);
+/** Records a voice note with the device microphone and transcribes it in English or isiXhosa via /api/transcribe. */
+export function useVoiceNote(
+  language: Language,
+  onText: (text: string) => void,
+  onError: (reason: VoiceNoteError) => void,
+) {
+  const [status, setStatus] = useState<"idle" | "recording" | "transcribing">("idle");
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const abortRef = useRef<AbortController | null>(null);
+  const cancelledRef = useRef(false);
   const onTextRef = useRef(onText);
+  const onErrorRef = useRef(onError);
   onTextRef.current = onText;
+  onErrorRef.current = onError;
 
-  useEffect(() => () => recRef.current?.abort(), []);
+  const releaseStream = useCallback(() => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  }, []);
 
-  const start = useCallback((): boolean => {
-    const Ctor = getRecognitionCtor();
-    if (!Ctor) return false;
-    const rec = new Ctor();
-    rec.lang = SPEECH_LANG[language];
-    rec.interimResults = false;
-    rec.continuous = false;
-    rec.onresult = (e) => {
-      const text = Array.from(e.results)
-        .map((r) => r[0]?.transcript ?? "")
-        .join(" ")
-        .trim();
-      if (text) onTextRef.current(text);
-    };
-    rec.onend = () => setListening(false);
-    rec.onerror = () => setListening(false);
-    recRef.current = rec;
-    try {
-      rec.start();
-      setListening(true);
-      return true;
-    } catch {
-      return false;
+  useEffect(
+    () => () => {
+      cancelledRef.current = true;
+      abortRef.current?.abort();
+      if (recorderRef.current && recorderRef.current.state !== "inactive") {
+        recorderRef.current.stop();
+      }
+      releaseStream();
+    },
+    [releaseStream],
+  );
+
+  const start = useCallback(async () => {
+    if (status !== "idle") return;
+    if (
+      typeof window === "undefined" ||
+      typeof MediaRecorder === "undefined" ||
+      !navigator.mediaDevices?.getUserMedia
+    ) {
+      onErrorRef.current("unsupported");
+      return;
     }
-  }, [language]);
 
-  const stop = useCallback(() => recRef.current?.stop(), []);
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (error) {
+      const name = error instanceof DOMException ? error.name : "";
+      onErrorRef.current(name === "NotAllowedError" || name === "PermissionDeniedError" ? "denied" : "unsupported");
+      return;
+    }
 
-  return { listening, start, stop };
+    cancelledRef.current = false;
+    streamRef.current = stream;
+    chunksRef.current = [];
+
+    const mimeType = pickRecorderMime();
+    let recorder: MediaRecorder;
+    try {
+      recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    } catch {
+      releaseStream();
+      onErrorRef.current("unsupported");
+      return;
+    }
+
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunksRef.current.push(event.data);
+    };
+
+    recorder.onerror = () => {
+      releaseStream();
+      recorderRef.current = null;
+      setStatus("idle");
+      onErrorRef.current("failed");
+    };
+
+    recorder.onstop = async () => {
+      releaseStream();
+      recorderRef.current = null;
+      if (cancelledRef.current) return;
+
+      const blob = new Blob(chunksRef.current, { type: recorder.mimeType || mimeType || "audio/webm" });
+      chunksRef.current = [];
+      if (blob.size < 400) {
+        setStatus("idle");
+        onErrorRef.current("empty");
+        return;
+      }
+
+      setStatus("transcribing");
+      const controller = new AbortController();
+      abortRef.current = controller;
+      try {
+        const form = new FormData();
+        form.append("audio", blob, "voice-note.webm");
+        form.append("language", language);
+        const res = await fetch("/api/transcribe", { method: "POST", body: form, signal: controller.signal });
+        if (!res.ok) throw new Error("transcribe_failed");
+        const data = (await res.json()) as { text?: string };
+        const text = (data.text ?? "").trim();
+        setStatus("idle");
+        if (text) {
+          onTextRef.current(text);
+        } else {
+          onErrorRef.current("empty");
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setStatus("idle");
+          onErrorRef.current("failed");
+        }
+      } finally {
+        abortRef.current = null;
+      }
+    };
+
+    recorderRef.current = recorder;
+    recorder.start();
+    setStatus("recording");
+  }, [language, releaseStream, status]);
+
+  const stop = useCallback(() => {
+    if (recorderRef.current && recorderRef.current.state !== "inactive") {
+      recorderRef.current.stop();
+    }
+  }, []);
+
+  return { listening: status === "recording", transcribing: status === "transcribing", start, stop };
 }
 
-function plainText(markdown: string): string {
-  return markdown
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_#`>~]/g, "")
-    .replace(/^\s*[-•]\s+/gm, "")
-    .trim();
-}
+/** Plays AI-generated spoken answers in English or isiXhosa via /api/speech with per-message caching. */
+export function useSpeechPlayer() {
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const cacheRef = useRef<Map<string, string>>(new Map());
 
-/** Spoken responses. Returns false when no suitable voice exists on this device. */
-export function speak(text: string, language: Language): boolean {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
-  const synth = window.speechSynthesis;
-  const voices = synth.getVoices();
-  const target = SPEECH_LANG[language].toLowerCase();
-  const prefix = language === "xh" ? "xh" : "en";
-  const voice =
-    voices.find((v) => v.lang.toLowerCase() === target) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
-  if (language === "xh" && !voice) return false;
-  synth.cancel();
-  const utterance = new SpeechSynthesisUtterance(plainText(text));
-  utterance.lang = SPEECH_LANG[language];
-  utterance.rate = 0.9;
-  if (voice) utterance.voice = voice;
-  synth.speak(utterance);
-  return true;
-}
+  const stop = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+    setLoadingId(null);
+    setPlayingId(null);
+  }, []);
 
-export function stopSpeaking() {
-  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  useEffect(() => {
+    const cache = cacheRef.current;
+    return () => {
+      stop();
+      cache.forEach((url) => URL.revokeObjectURL(url));
+      cache.clear();
+    };
+  }, [stop]);
+
+  const play = useCallback(
+    async (id: string, text: string, language: Language): Promise<boolean> => {
+      if (playingId === id || loadingId === id) {
+        stop();
+        return true;
+      }
+      stop();
+
+      const cacheKey = `${language}:${text}`;
+      let url = cacheRef.current.get(cacheKey);
+
+      if (!url) {
+        setLoadingId(id);
+        const controller = new AbortController();
+        abortRef.current = controller;
+        try {
+          const res = await fetch("/api/speech", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, language }),
+            signal: controller.signal,
+          });
+          if (!res.ok) throw new Error("speech_failed");
+          const blob = await res.blob();
+          url = URL.createObjectURL(blob);
+          cacheRef.current.set(cacheKey, url);
+        } catch {
+          if (controller.signal.aborted) return true;
+          setLoadingId(null);
+          return false;
+        } finally {
+          abortRef.current = null;
+        }
+      }
+
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => {
+        audioRef.current = null;
+        setPlayingId(null);
+      };
+      audio.onerror = () => {
+        audioRef.current = null;
+        setPlayingId(null);
+      };
+
+      try {
+        await audio.play();
+        setLoadingId(null);
+        setPlayingId(id);
+        return true;
+      } catch {
+        audioRef.current = null;
+        setLoadingId(null);
+        setPlayingId(null);
+        return false;
+      }
+    },
+    [loadingId, playingId, stop],
+  );
+
+  return { loadingId, playingId, play, stop };
 }
