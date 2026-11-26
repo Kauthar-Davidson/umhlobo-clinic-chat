@@ -39,7 +39,7 @@ export const Route = createFileRoute("/home")({
 });
 
 const OPTIONS: {
-  to: "/chat" | "/medication" | "/reminders" | "/clinic" | "/help" | "/settings";
+  to: "/chat" | "/medication" | "/reminders" | "/clinic" | "/help" | "/settings" | "/staff";
   title: TranslationKey;
   desc: TranslationKey;
   icon: typeof MessageCircle;
@@ -63,6 +63,7 @@ const OPTIONS: {
   { to: "/clinic", title: "optClinic", desc: "optClinicDesc", icon: Hospital, tone: "mint" },
   { to: "/help", title: "optHuman", desc: "optHumanDesc", icon: HeartHandshake, tone: "sky" },
   { to: "/settings", title: "optLanguage", desc: "optLanguageDesc", icon: Languages, tone: "mint" },
+  { to: "/staff", title: "optStaff", desc: "optStaffDesc", icon: UsersRound, tone: "sky" },
 ];
 
 function Home() {
@@ -129,20 +130,6 @@ function Home() {
           </li>
         ))}
       </ul>
-
-      <section className="rounded-3xl border border-border bg-card p-4">
-        <p className="text-sm font-bold text-muted-foreground">For clinic staff</p>
-        <Link
-          to="/staff"
-          className="mt-2 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-sky-soft px-4 py-3 font-extrabold text-primary hover:bg-sky"
-        >
-          <span className="flex items-center gap-3">
-            <UsersRound className="size-6" aria-hidden />
-            Staff assistant (demo only)
-          </span>
-          <ChevronRight className="size-5 shrink-0" aria-hidden />
-        </Link>
-      </section>
 
       <footer className="pb-4 pt-2 text-center">
         <p className="text-lg font-bold text-foreground">Umhlobo – {t("tagline")}</p>
