@@ -35,6 +35,7 @@ const en = {
   // Chat
   chatTitle: "Chat with Umhlobo",
   chatLanguageQuestion: "Which language would you prefer?",
+  chatLanguageQuestionXh: "Ungathanda ukusebenzisa luphi ulwimi?",
   chatLanguageHint: "You can change this at any time in Settings.",
   chatPlaceholder: "Type your question here…",
   chatSuggested: "Tap a question to ask it:",
@@ -209,6 +210,7 @@ const xh: Record<TranslationKey, string> = {
     "Ukuba wena okanye umntu okunye naye ufuna uncedo lwempilo olungxamisekileyo, yiya kwikliniki okanye esibhedlele esikufutshane ngoku, okanye utsalele i-ambulensi ku-10177 (okanye 112 ngeselula).",
   chatTitle: "Ncokola noMhlobo",
   chatLanguageQuestion: "Ungathanda ukusebenzisa luphi ulwimi?",
+  chatLanguageQuestionXh: "Ungathanda ukusebenzisa luphi ulwimi?",
   chatLanguageHint: "Ungalutshintsha nanini na kuseto.",
   chatPlaceholder: "Bhala umbuzo wakho apha…",
   chatSuggested: "Cofa umbuzo ukuze uwubuze:",

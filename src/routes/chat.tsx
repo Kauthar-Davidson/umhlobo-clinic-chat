@@ -219,7 +219,10 @@ function ChatPage() {
       {!languageChosen ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto px-6 text-center">
           <img src={avatar.url} alt="" className="size-28 rounded-full border-4 border-sky bg-sky-soft object-cover" />
-          <p className="text-2xl font-extrabold">{t("chatLanguageQuestion")}</p>
+          <div>
+            <p className="text-2xl font-extrabold">{t("chatLanguageQuestion")}</p>
+            <p className="mt-1 text-lg font-bold text-muted-foreground">{t("chatLanguageQuestionXh")}</p>
+          </div>
           <div className="grid w-full max-w-md grid-cols-2 gap-3">
             <button
               type="button"
