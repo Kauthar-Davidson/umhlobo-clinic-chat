@@ -2,7 +2,7 @@
 
 An app built to help Philani clinic patients and staff members  
 
-This project was built with [Lovable](https://lovable.dev).
+This project was built with [Lovable](https://lovable.dev) and VS Code
 
 **Live app**: https://umhlobo-clinic-chat.lovable.app/chat
 
