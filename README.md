@@ -1,6 +1,6 @@
 # Umhlobo Clinic Chat
 
-Implement exactly the screenshot and nothing else
+An app built to help Philani clinic patients and staff members  
 
 This project was built with [Lovable](https://lovable.dev).
 
