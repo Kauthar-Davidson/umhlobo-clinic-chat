@@ -117,10 +117,10 @@ Then open the local development URL shown in your terminal.
 
 ## Future improvements
 
+- Add Afrikaans support
 - Add secure patient verification
 - Connect to an authorised clinic system
 - Improve isiXhosa language accuracy
-- Add Afrikaans support
 - Conduct user testing with elderly, pregnant, and disabled patients
 - Add real reminder delivery through an approved messaging platform
 - Expand the assistant to other clinics in the Western Cape
