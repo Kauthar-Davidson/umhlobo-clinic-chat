@@ -107,9 +107,9 @@ Then open the local development URL shown in your terminal.
 
 **The Game Changers**
 
-- Business research and content - All group members: Ndibulele, Nomava, Nolubabalu, Bongisile, Kauthar
-- UI/UX design - Nolubabalu 
-- Front-end and Back-end development - All group members: Ndibulele, Nomava, Nolubabalu, Bongisile, Kauthar
+- Business research and content - All group members: Ndibulele, Nomava, Nolubabalo, Bongisile, Kauthar
+- UI/UX design - Nolubabalo 
+- Front-end and Back-end development - All group members: Ndibulele, Nomava, Nolubabalo, Bongisile, Kauthar
 - AI assistant logic - Bongisile
 - Testing and deployment - Kauthar  
 - Presentation and documentation - Ndibulele and Nomava
