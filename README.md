@@ -6,7 +6,7 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://umhlobo-clinic-chat.lovable.app/chat
 
-## Build with Lovable
+## Build with Lovable and Vs Code with the help of copilot AI
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/85a096c9-f4ed-4bcf-8a89-d6a2e4f076c0).
 
